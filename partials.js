@@ -21,6 +21,7 @@
       <li><a href="publications.html">Publications</a></li>
       <li><a href="education.html">Education</a></li>
       <li><a href="contact.html">Contact</a></li>
+      <li><a href="Md_Siam_Ansary_CV.pdf" class="nav-cv" download>CV ↓</a></li>
     </ul>
   </nav>`;
 

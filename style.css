@@ -145,3 +145,7 @@ footer p { font-size: 0.73rem; color: var(--muted); }
   .section { padding: 4rem 1.5rem; }
   footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
 }
+
+/* CV download link in nav */
+.nav-links a.nav-cv { color: var(--accent); border: 1px solid rgba(200,169,110,.35); padding: .3rem .75rem; border-radius: 2px; }
+.nav-links a.nav-cv:hover { background: rgba(200,169,110,.08); border-color: var(--accent); }
