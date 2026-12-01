@@ -54,6 +54,26 @@
 .course-code { font-size:.68rem; color:var(--accent); font-weight:500; letter-spacing:.05em; white-space:nowrap; min-width:72px; }
 .course-name { font-size:.82rem; color:rgba(240,237,232,.78); line-height:1.4; }
 
+/* ── PEER REVIEW ── */
+.review-summary { font-size:.88rem; color:var(--muted); margin-bottom:1.6rem; max-width:720px; }
+.review-summary strong { color:var(--text); font-weight:500; }
+.review-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px,1fr)); gap:1rem; }
+.review-card {
+  background:var(--bg3); border:1px solid var(--border); border-radius:2px;
+  padding:1.2rem 1.3rem; display:flex; flex-direction:column; gap:.35rem; transition:border-color .25s;
+}
+.review-card:hover { border-color:rgba(200,169,110,.35); }
+.review-num { font-family:var(--serif); font-size:1.9rem; font-weight:700; color:var(--accent); line-height:1; }
+.review-unit { font-size:.62rem; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); }
+.review-journal { font-family:var(--serif); font-size:1.02rem; font-weight:700; margin-top:.4rem; }
+.review-pub { font-size:.76rem; color:var(--muted); }
+.review-link {
+  margin-top:.6rem; align-self:flex-start; font-size:.62rem; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--accent); text-decoration:none; border:1px solid rgba(200,169,110,.3); padding:.28rem .75rem; border-radius:2px;
+  transition:all .25s;
+}
+.review-link:hover { background:rgba(200,169,110,.12); border-color:var(--accent); }
+
 @media(max-width:960px){ .semesters-grid{ grid-template-columns:1fr; } }
 </style>
 </head>
@@ -64,7 +84,7 @@
 <div class="page-hero">
   <p class="page-hero-eyebrow fade-up d1">Career</p>
   <h1 class="fade-up d2"><em>Experience</em></h1>
-  <p class="fade-up d3">Full-time faculty at AUST since 2021 — teaching, mentoring, and researching in Computer Science and Engineering.</p>
+  <p class="fade-up d3">Full-time faculty at AUST since 2021 — teaching, mentoring, researching and reviewing in Computer Science and Engineering.</p>
 </div>
 
 <!-- POSITIONS -->
@@ -90,8 +110,41 @@
   </div>
 </section>
 
-<!-- TEACHING HISTORY -->
+<!-- PEER REVIEW -->
 <section class="section section-alt">
+  <p class="section-label">Service</p>
+  <h2 class="section-title">Peer Review</h2>
+  <p class="review-summary">Reviewed <strong>8 manuscripts</strong> in 2026 for <strong>4 Springer Nature journals</strong>.</p>
+  <div class="review-grid">
+    <div class="review-card">
+      <span class="review-num">4</span><span class="review-unit">manuscripts reviewed · 2026</span>
+      <h3 class="review-journal">Scientific Reports</h3>
+      <p class="review-pub">Springer Nature · Certificate issued 01 December 2026</p>
+      <a class="review-link" href="certificates/Reviewer_Certificate_Scientific_Reports_2026.pdf" target="_blank" rel="noopener">Certificate ↗</a>
+    </div>
+    <div class="review-card">
+      <span class="review-num">2</span><span class="review-unit">manuscripts reviewed · 2026</span>
+      <h3 class="review-journal">Discover Artificial Intelligence</h3>
+      <p class="review-pub">Springer Nature · Certificate issued 18 November 2026</p>
+      <a class="review-link" href="certificates/Reviewer_Certificate_Discover_Artificial_Intelligence_2026.pdf" target="_blank" rel="noopener">Certificate ↗</a>
+    </div>
+    <div class="review-card">
+      <span class="review-num">1</span><span class="review-unit">manuscript reviewed · 2026</span>
+      <h3 class="review-journal">Discover Applied Sciences</h3>
+      <p class="review-pub">Springer Nature · Certificate issued 17 November 2026</p>
+      <a class="review-link" href="certificates/Reviewer_Certificate_Discover_Applied_Sciences_2026.pdf" target="_blank" rel="noopener">Certificate ↗</a>
+    </div>
+    <div class="review-card">
+      <span class="review-num">1</span><span class="review-unit">manuscript reviewed · 2026</span>
+      <h3 class="review-journal">Discover Computing</h3>
+      <p class="review-pub">Springer Nature · Certificate issued 10 November 2026</p>
+      <a class="review-link" href="certificates/Reviewer_Certificate_Discover_Computing_2026.pdf" target="_blank" rel="noopener">Certificate ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- TEACHING HISTORY -->
+<section class="section">
   <p class="section-label">Teaching</p>
   <h2 class="section-title">Courses Conducted</h2>
   <div class="courses-wrapper">
