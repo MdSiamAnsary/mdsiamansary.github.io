@@ -47,6 +47,52 @@
 .qcard-desc  { font-size:.79rem; color:var(--muted); line-height:1.5; }
 .qcard-arrow { font-size:.8rem; color:var(--accent); opacity:.45; margin-top:auto; padding-top:.5rem; }
 
+/* research progress charts */
+.progress { --c-journal:#bd9240; --c-conf:#3987e5; --grid:rgba(240,237,232,.09); --ink2:rgba(240,237,232,.66); }
+.progress .section-title { margin-bottom:1rem; }
+.progress-lead { color:var(--ink2); font-size:1rem; margin-bottom:1.6rem; max-width:780px; }
+.progress-lead strong { color:var(--text); font-weight:500; }
+.chart-legend { display:flex; gap:1.6rem; flex-wrap:wrap; margin-bottom:1.2rem; font-size:.82rem; color:var(--ink2); }
+.chart-legend span { display:inline-flex; align-items:center; gap:.5rem; }
+.chart-legend i { width:12px; height:12px; border-radius:3px; }
+.chart-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+.chart-card { background:var(--bg3); border:1px solid var(--border); border-radius:2px; padding:1.5rem 1.5rem 1.2rem; min-width:0; }
+.chart-card h3 { font-family:var(--serif); font-size:1.12rem; font-weight:700; line-height:1.35; }
+.chart-sub { font-size:.8rem; color:var(--ink2); margin-bottom:1rem; }
+.plot { position:relative; outline:none; border-radius:2px; }
+.plot:focus-visible { box-shadow:0 0 0 2px var(--accent); }
+.plot svg { display:block; width:100%; overflow:visible; }
+.plot text { font-family:var(--sans); font-size:12px; fill:var(--ink2); }
+.plot text.val { fill:var(--text); font-weight:500; }
+.plot .hit { fill:transparent; }
+.plot .mark { transition:opacity .15s; }
+.plot.active .mark:not(.on) { opacity:.45; }
+.area-row { display:grid; grid-template-columns:minmax(0,210px) minmax(0,1fr); gap:.8rem; align-items:center; height:26px; }
+.area-name { font-size:.8rem; color:var(--ink2); text-align:right; line-height:1.15; }
+.area-bar { display:flex; align-items:center; gap:2px; height:100%; }
+.area-bar i { height:14px; }
+.area-bar i:last-of-type { border-radius:0 4px 4px 0; }
+.area-bar b { font-size:12px; font-weight:500; color:var(--text); margin-left:6px; line-height:1; }
+.chart-tip {
+  position:absolute; z-index:5; pointer-events:none; display:none; min-width:130px;
+  background:#0d0d0d; border:1px solid rgba(200,169,110,.45); border-radius:2px; padding:.55rem .75rem;
+  font-size:.78rem; line-height:1.55; color:var(--ink2); white-space:nowrap;
+}
+.chart-tip p { color:var(--text); font-weight:500; }
+.chart-tip div { display:flex; align-items:center; gap:.45rem; }
+.chart-tip i { width:12px; height:3px; border-radius:2px; }
+.chart-tip b { color:var(--text); font-weight:500; }
+.chart-note { font-size:.76rem; color:var(--ink2); margin-top:1.1rem; }
+.chart-data { margin-top:.6rem; font-size:.8rem; color:var(--ink2); }
+.chart-data summary { cursor:pointer; color:var(--accent); width:fit-content; }
+.chart-tables { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1.5rem; margin-top:1rem; align-items:start; }
+.chart-tables table { border-collapse:collapse; width:100%; font-variant-numeric:tabular-nums; }
+.chart-tables caption { text-align:left; color:var(--text); font-weight:500; padding-bottom:.3rem; }
+.chart-tables th, .chart-tables td { text-align:right; font-weight:300; padding:.28rem .4rem; border-bottom:1px solid var(--grid); }
+.chart-tables th:first-child { text-align:left; }
+@media(max-width:960px){ .chart-grid{ grid-template-columns:minmax(0,1fr); } }
+@media(max-width:560px){ .chart-card{ padding:1.2rem 1rem 1rem; } .area-row{ grid-template-columns:minmax(0,132px) minmax(0,1fr); height:34px; } .area-name{ font-size:.74rem; } }
+
 @media(max-width:960px){ #hero{ padding:7rem 1.5rem 4rem; } .hero-stats{ gap:2rem; } }
 </style>
 </head>
@@ -71,11 +117,27 @@
     <a href="Md_Siam_Ansary_CV.pdf" class="btn btn-outline" download>Download CV ↓</a>
   </div>
   <div class="hero-stats fade-up d5">
-    <div><span class="stat-num">29</span><span class="stat-label">Publications</span></div>
-    <div><span class="stat-num">18</span><span class="stat-label">Journal Articles</span></div>
-    <div><span class="stat-num">11</span><span class="stat-label">Conference Papers</span></div>
+    <div><span class="stat-num" id="n-total">29</span><span class="stat-label">Publications</span></div>
+    <div><span class="stat-num" id="n-journal">18</span><span class="stat-label">Journal Articles</span></div>
+    <div><span class="stat-num" id="n-conf">11</span><span class="stat-label">Conference Papers</span></div>
     <div><span class="stat-num">5+</span><span class="stat-label">Years Teaching</span></div>
   </div>
+</section>
+
+<!-- RESEARCH PROGRESS (drawn from publications-data.js) -->
+<section class="section progress" id="progress">
+  <p class="section-label">Research</p>
+  <h2 class="section-title">Recent Research Progress</h2>
+  <p class="progress-lead" id="progress-lead"></p>
+  <div class="chart-legend"><span><i style="background:var(--c-journal)"></i>Journal articles</span><span><i style="background:var(--c-conf)"></i>Conference papers</span></div>
+  <div class="chart-grid">
+    <div class="chart-card"><h3>Publications per year</h3><p class="chart-sub" id="sub-year"></p><div class="plot" id="plot-year"></div></div>
+    <div class="chart-card"><h3>Growth of the publication record</h3><p class="chart-sub">Running total of papers</p><div class="plot" id="plot-total"></div></div>
+    <div class="chart-card"><h3 id="h-month"></h3><p class="chart-sub">Papers published each month</p><div class="plot" id="plot-month"></div></div>
+    <div class="chart-card"><h3>Research areas</h3><p class="chart-sub" id="sub-area"></p><div class="plot" id="plot-area"></div></div>
+  </div>
+  <p class="chart-note">Papers are counted by the date they appeared online.</p>
+  <details class="chart-data"><summary>View the numbers as tables</summary><div class="chart-tables" id="chart-tables"></div></details>
 </section>
 
 <!-- QUICK NAV -->
@@ -98,7 +160,7 @@
     <a href="publications.html" class="qcard">
       <span class="qcard-icon">Research</span>
       <span class="qcard-title">Publications</span>
-      <span class="qcard-desc">29 papers across journals and conferences, with paper & GitHub links.</span>
+      <span class="qcard-desc"><span id="n-card">29</span> papers across journals and conferences, with paper & GitHub links.</span>
       <span class="qcard-arrow">→</span>
     </a>
     <a href="education.html" class="qcard">
@@ -119,5 +181,184 @@
 </main>
 <script src="partials.js"></script>
 <script src="nav.js"></script>
+<script src="publications-data.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const KEYS = ['journal', 'conference'], NAME = { journal: 'Journal', conference: 'Conference' };
+  const COLOR = { journal: 'var(--c-journal)', conference: 'var(--c-conf)' };
+  const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+
+  /* ── data ── */
+  const items = PUBS.map(p => {
+    const m = p.dates.match(/(?:Published|Online)\s+(?:\d+\s+)?([A-Z][a-z]+)\s+(\d{4})/);
+    return { type: p.type, theme: p.theme, month: MONTHS.indexOf(m[1]), year: +m[2] };
+  });
+  const tally = list => ({ journal: list.filter(p => p.type === 'journal').length, conference: list.filter(p => p.type === 'conference').length });
+  const sum = d => d.journal + d.conference;
+  const first = Math.min(...items.map(p => p.year)), last = Math.max(...items.map(p => p.year));
+  const years = [];
+  for (let y = first; y <= last; y++) years.push({ label: String(y), tip: String(y), ...tally(items.filter(p => p.year === y)) });
+  const months = MONTHS.map((m, i) => ({ label: m.slice(0, 3), tip: m + ' ' + last, ...tally(items.filter(p => p.year === last && p.month === i)) }));
+  const lastMonth = Math.max(...items.filter(p => p.year === last).map(p => p.month));
+  const totals = [];
+  for (let y = first; y <= last; y++) for (let i = 0; i < 12; i++) {
+    if (y === last && i > lastMonth) break;
+    totals.push({ year: y, month: i, tip: MONTHS[i] + ' ' + y, ...tally(items.filter(p => p.year < y || (p.year === y && p.month <= i))) });
+  }
+  const recent = items.filter(p => p.year >= last - 1);
+  const areas = THEME_ORDER.map(k => ({ label: THEMES[k].name, tip: THEMES[k].name, ...tally(recent.filter(p => p.theme === k)) }))
+    .filter(d => sum(d)).sort((a, b) => sum(b) - sum(a));
+
+  /* ── text ── */
+  const all = tally(items), now = sum(years[years.length - 1]), prev = years.length > 1 ? sum(years[years.length - 2]) : 0;
+  $('n-total').textContent = $('n-card').textContent = sum(all);
+  $('n-journal').textContent = all.journal; $('n-conf').textContent = all.conference;
+  const strong = document.createElement('strong'); strong.textContent = plural(now, 'paper') + ' published in ' + last;
+  $('progress-lead').append(strong, years[years.length - 1].journal ? ', including ' + plural(years[years.length - 1].journal, 'journal article') + '.' : '.',
+    now > prev && prev ? ' That is up from ' + plural(prev, 'paper') + ' in ' + (last - 1) + '.' : '');
+  $('sub-year').textContent = first + '–' + last;
+  $('h-month').textContent = last + ', month by month';
+  $('sub-area').textContent = 'Papers by topic, ' + (last - 1) + '–' + last;
+
+  /* ── drawing helpers ── */
+  const NS = 'http://www.w3.org/2000/svg';
+  function el(tag, attrs, parent, text) {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (text !== undefined) n.textContent = text;
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+  const bar = (x, y, w, h, round) => { const r = round ? Math.min(4, h) : 0;
+    return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`; };
+  function scale(max) { const step = [1, 2, 5, 10, 20, 50, 100].find(s => max / s <= 5) || 200; return { step, top: Math.ceil(max / step) * step }; }
+
+  /* one tooltip + one tab stop per chart; arrow keys move between marks */
+  function interact(host, data, pos, onShow) {
+    const tip = document.createElement('div'); tip.className = 'chart-tip'; tip.setAttribute('aria-live', 'polite');
+    host.appendChild(tip); host.tabIndex = 0; host.setAttribute('role', 'group');
+    let at = -1;
+    function show(i) {
+      if (i === at) return; at = i;
+      tip.replaceChildren(); const d = data[i];
+      const h = document.createElement('p'); h.textContent = d.tip; tip.append(h);
+      KEYS.forEach(k => { const r = document.createElement('div'), s = document.createElement('i'), b = document.createElement('b');
+        s.style.background = COLOR[k]; b.textContent = d[k]; r.append(s, b, NAME[k]); tip.append(r); });
+      tip.style.display = 'block'; host.classList.add('active');
+      host.querySelectorAll('.mark').forEach(m => m.classList.toggle('on', +m.dataset.i === i));
+      const p = pos(i), W = host.clientWidth, w = tip.offsetWidth;
+      tip.style.left = (p.x + 14 + w > W ? Math.max(0, p.x - w - 14) : p.x + 14) + 'px';
+      tip.style.top = Math.max(0, p.y - tip.offsetHeight / 2) + 'px';
+      if (onShow) onShow(i);
+    }
+    function hide() { at = -1; tip.style.display = 'none'; host.classList.remove('active'); if (onShow) onShow(-1); }
+    host.onpointerleave = hide; host.onblur = hide;
+    host.onfocus = () => { if (host.matches(':focus-visible')) show(data.length - 1); };
+    host.onkeydown = e => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (e.key === 'Escape') hide();
+      if (!d) return; e.preventDefault(); show(Math.min(data.length - 1, Math.max(0, (at < 0 ? data.length - 1 : at) + d)));
+    };
+    return show;
+  }
+  function frame(host, max, left) {
+    host.replaceChildren();
+    const W = host.clientWidth, H = 260, m = { l: 28, r: left || 4, t: 20, b: 26 }, s = scale(max);
+    const svg = el('svg', { height: H, viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' }, host);
+    const y = v => H - m.b - v / s.top * (H - m.t - m.b);
+    for (let v = 0; v <= s.top; v += s.step) {
+      el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v ? 'var(--grid)' : 'rgba(240,237,232,.25)' }, svg);
+      el('text', { x: m.l - 8, y: y(v) + 4, 'text-anchor': 'end' }, svg, v);
+    }
+    return { svg, W, H, m, y };
+  }
+
+  function columns(host, data, desc) {
+    const { svg, W, H, m, y } = frame(host, Math.max(...data.map(sum)));
+    const band = (W - m.l - m.r) / data.length, bw = Math.min(24, band * .62);
+    const cx = i => m.l + band * (i + .5);
+    const show = interact(host, data, i => ({ x: cx(i), y: y(sum(data[i]) / 2) }));
+    host.setAttribute('aria-label', desc);
+    data.forEach((d, i) => {
+      const g = el('g', { class: 'mark', 'data-i': i }, svg), x = cx(i) - bw / 2, j = d.journal, c = d.conference;
+      const base = y(0), yj = y(j), yt = y(j + c);
+      if (j) el('path', { d: bar(x, yj, bw, base - yj, !c), fill: COLOR.journal }, g);
+      if (c) el('path', { d: bar(x, yt, bw, (j ? yj - 2 : base) - yt, true), fill: COLOR.conference }, g);
+      if (j + c) el('text', { x: cx(i), y: yt - 7, 'text-anchor': 'middle', class: 'val' }, g, j + c);
+      el('text', { x: cx(i), y: H - 7, 'text-anchor': 'middle' }, svg, band < 30 ? d.label[0] : d.label);
+      el('rect', { x: m.l + band * i, y: 0, width: band, height: H, class: 'hit' }, svg).onpointermove = () => show(i);
+    });
+  }
+
+  function lines(host, data) {
+    const end = data[data.length - 1], { svg, W, H, m, y } = frame(host, Math.max(all.journal, all.conference), 30);
+    const x = i => m.l + i / (data.length - 1) * (W - m.l - m.r);
+    years.forEach((d, n) => { const a = n * 12, b = Math.min(a + 11, data.length - 1);
+      el('text', { x: (x(a) + x(b)) / 2, y: H - 7, 'text-anchor': 'middle' }, svg, b - a > 4 || n === 0 ? d.label : ''); });
+    const cross = el('line', { y1: m.t, y2: H - m.b, stroke: 'rgba(240,237,232,.4)', visibility: 'hidden' }, svg);
+    KEYS.slice().reverse().forEach(k => {
+      let p = `M${x(0)},${y(data[0][k])}`;
+      data.slice(1).forEach((d, i) => { p += `H${x(i + 1)}V${y(d[k])}`; });
+      el('path', { d: p + `V${y(0)}H${x(0)}Z`, fill: COLOR[k], opacity: .1 }, svg);
+      el('path', { d: p, fill: 'none', stroke: COLOR[k], 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
+    });
+    const dots = KEYS.map(k => {
+      const c = el('circle', { r: 5, fill: COLOR[k], stroke: 'var(--bg3)', 'stroke-width': 2 }, svg);
+      el('text', { x: x(data.length - 1) + 10, y: y(end[k]) + 4, class: 'val' }, svg, end[k]);
+      return c;
+    });
+    const place = i => { const n = i < 0 ? data.length - 1 : i;
+      dots.forEach((c, j) => { c.setAttribute('cx', x(n)); c.setAttribute('cy', y(data[n][KEYS[j]])); });
+      cross.setAttribute('visibility', i < 0 ? 'hidden' : 'visible'); cross.setAttribute('x1', x(n)); cross.setAttribute('x2', x(n)); };
+    const show = interact(host, data, i => ({ x: x(i), y: H / 2 }), place); place(-1);
+    host.setAttribute('aria-label', `Running total of papers since ${first}: ${all.journal} journal articles and ${all.conference} conference papers`);
+    el('rect', { x: 0, y: 0, width: W, height: H, class: 'hit' }, svg).onpointermove = e => {
+      const i = Math.round((e.clientX - host.getBoundingClientRect().left - m.l) / (W - m.l - m.r) * (data.length - 1));
+      show(Math.min(data.length - 1, Math.max(0, i)));
+    };
+  }
+
+  function rows(host, data) {
+    host.replaceChildren();
+    const max = Math.max(...data.map(sum)), els = [];
+    data.forEach((d, i) => {
+      const r = document.createElement('div'); r.className = 'area-row mark'; r.dataset.i = i;
+      const n = document.createElement('span'); n.className = 'area-name'; n.textContent = d.label;
+      const b = document.createElement('div'); b.className = 'area-bar';
+      KEYS.forEach(k => { if (!d[k]) return; const s = document.createElement('i'); s.style.background = COLOR[k]; s.style.width = `calc((100% - 28px) * ${d[k] / max})`; b.append(s); });
+      const v = document.createElement('b'); v.textContent = sum(d); b.append(v);
+      r.append(n, b); host.append(r); els.push(r);
+    });
+    const show = interact(host, data, i => { const b = els[i].lastChild; return { x: b.offsetLeft + b.lastChild.offsetLeft - b.offsetLeft + 12, y: els[i].offsetTop + 13 }; });
+    els.forEach((r, i) => { r.onpointermove = () => show(i); });
+    host.setAttribute('aria-label', 'Papers by research area, ' + (last - 1) + ' to ' + last);
+  }
+
+  /* ── table view ── */
+  function table(title, head, data, key) {
+    const t = document.createElement('table'); t.createCaption().textContent = title;
+    const add = (cells, tag) => { const r = t.insertRow(); cells.forEach((c, i) => { const n = document.createElement(i && tag !== 'th' ? 'td' : 'th'); n.scope = tag === 'th' ? 'col' : 'row'; if (n.tagName === 'TD') n.removeAttribute('scope'); n.textContent = c; r.append(n); }); };
+    add([head, 'Journal', 'Conference', 'Total'], 'th');
+    data.forEach(d => add([d[key], d.journal, d.conference, sum(d)]));
+    $('chart-tables').append(t);
+  }
+  table('Publications per year', 'Year', years, 'label');
+  table(last + ', month by month', 'Month', months, 'label');
+  table('Research areas, ' + (last - 1) + '–' + last, 'Area', areas, 'label');
+  table('Running total at year end', 'Year', totals.filter((d, i) => d.month === 11 || i === totals.length - 1), 'year');
+
+  function draw() {
+    columns($('plot-year'), years, `Publications per year, ${first} to ${last}; ${now} in ${last}`);
+    lines($('plot-total'), totals);
+    columns($('plot-month'), months, `Papers published each month of ${last}`);
+    rows($('plot-area'), areas);
+  }
+  draw();
+  let w = innerWidth, timer;
+  addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(timer); timer = setTimeout(draw, 120); });
+})();
+</script>
 </body>
 </html>
